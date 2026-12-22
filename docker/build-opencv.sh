@@ -8,13 +8,24 @@ source utility.env
 
 export BUILD_DIR="${CV_BUILD}/.."
 
+# github's codeload sometimes answers 429 Too Many Requests on shared CI runners;
+# retry with a pause instead of failing the whole build
+download() {
+    for attempt in 1 2 3 4 5 6; do
+        wget -O "$2" "$1" && return 0
+        echo "download failed (attempt ${attempt}), retrying in 60s"
+        sleep 60
+    done
+    return 1
+}
+
 # this is different for mingw; we don't have
 # a make install that puts things in usual places
 # so we have this CV_BUILD directory for them
 pkg_begin opencv-${CV_VERSION} &&
     mkdir -p "${CV_BUILD}" &&
     cd "${CV_BUILD}/.." &&
-    wget "https://github.com/opencv/opencv/archive/${CV_VERSION}.zip" &&
+    download "https://github.com/opencv/opencv/archive/${CV_VERSION}.zip" "${CV_VERSION}.zip" &&
     unzip -q "${CV_VERSION}.zip" &&
     rm "${CV_VERSION}.zip" &&
     (if [[ -f opencv.diff ]]; then cd "opencv-${CV_VERSION}/" && patch -p1 < ../opencv.diff; fi) &&
