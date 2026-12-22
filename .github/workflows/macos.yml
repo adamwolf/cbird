@@ -25,11 +25,11 @@ jobs:
       max-parallel: 1
       matrix:
         runner:
-          - name: macos-15-intel # github-hosted runner name
-            packages: qtbase qtimageformats quazip exiv2 ffmpeg wget
-            arch: intel
-            arch_flags:
-            homebrew-opt: "/usr/local/opt" # root of qt_dir
+#          - name: macos-15-intel # github-hosted runner name
+#            packages: qtbase qtimageformats quazip exiv2 ffmpeg wget
+#            arch: intel
+#            arch_flags:
+#            homebrew-opt: "/usr/local/opt" # root of qt_dir
 
           - name: macos-15
             packages: qtbase qtimageformats quazip exiv2 ffmpeg wget
