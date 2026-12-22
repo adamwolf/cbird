@@ -118,6 +118,9 @@ macx {
     # homebrew configuration
     QT *= dbus
 
+    # homebrew's quazip is built with QTextCodec, so its headers need Qt5Compat
+    QT *= core5compat
+
     BREW_PREFIX=$$system("brew --prefix")
     INCLUDEPATH *= "$${BREW_PREFIX}/include"
     LIBS *= "-L$${BREW_PREFIX}/lib"
