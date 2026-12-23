@@ -140,6 +140,9 @@ if [ $PLUGINS_DIR -nt $PLUGINS_DST ]; then
   PLUGINS=$(find $PLUGINS_DST -name '*.dylib')
   for DYLIB in $PLUGINS; do
     fix_imports $DYLIB
+    # install_name_tool invalidates the signature; arm64 kills processes that load it
+    echo "mac-pkg: sign $DYLIB"
+    codesign --force --sign - "$DYLIB"
   done
 fi
 
